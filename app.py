@@ -108,4 +108,6 @@ def update_item(item_id) :
     return render_template('update_items.html', item=item)
 
 if __name__ == '__main__' :
-    app.run(debug=True)
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
