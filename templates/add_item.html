@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+
+  <!-- Home -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Inventory Tracker</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="/view_items">Lihat Barang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Div Tambah Barang -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="card-title text-center mb-4">Tambah Barang Baru</h2>
+
+            <!-- Nama Barang -->
+            <form action="/add_item" method="post">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nama Barang</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Masukkan nama barang" required>
+              </div>
+
+              <!-- Jumlah -->
+              <div class="mb-3">
+                <label for="quantity" class="form-label">Jumlah</label>
+                <input type="number" class="form-control" id="quantity" name="quantity" min="1" placeholder="Masukkan jumlah" required>
+              </div>
+
+              <!-- Harga Satuan -->
+              <div class="mb-3">
+                <label for="price" class="form-label">Harga (Rp)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="price"
+                  name="price"
+                  min="0"
+                  placeholder="Masukkan harga barang"
+                  required
+                />
+              </div>
+              
+              <!-- Harga Total-->
+              <div class="mb-3">
+                <label for="total_price" class="form-label">Harga Total (Rp)</label>
+                <input type="text" class="form-control" id="total_price" name="total_price" readonly placeholder="Harga total">
+              </div>
+
+              <!-- Form Kategori -->
+              <div class="mb-3">
+                <label for="category" class="form-label">Kategori</label>
+                <select class="form-select" id="category" name="category" required>
+                  <option value="">-- Pilih Kategori --</option>
+                  <option value="Alat Masak">Alat Masak</option>
+                  <option value="Alat Kebersihan Dapur">Alat Kebersihan Dapur</option>
+                  <option value="Bahan Makanan">Bahan Makanan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-success">Simpan Barang</button>
+              </div>
+            </form>
+
+            <!-- Halaman Utama -->
+            <div class="text-center mt-4">
+              <a href="/" class="btn btn-outline-secondary">← Kembali ke Halaman Utama</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function formatRupiah(angka) {
+        if (!angka) return '';
+        return angka.toLocaleString('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 });
+    }
+
+    function updateTotal() {
+        const quantity = Number(document.getElementById('quantity').value) || 0;
+        const price = Number(document.getElementById('price').value) || 0;
+        const total = quantity * price;
+        document.getElementById('total_price').value = total ? formatRupiah(total) : '';
+    }
+
+    document.getElementById('quantity').addEventListener('input', updateTotal);
+    document.getElementById('price').addEventListener('input', updateTotal);
+  });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
